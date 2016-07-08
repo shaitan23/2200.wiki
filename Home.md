@@ -1,0 +1,67 @@
+<?php
+/*
+        form.php
+        Тестовая форма для демонстрации обработки данных из формы в PHP
+        Файл должен быть сохранён в кодировке utf-8
+*/
+header('Content-Type: text/html; charset=utf-8');
+// Куда отправлять сообщения
+$emailAddress = 'pkadaeva97@bk.ru';
+// Адрес сайта, с которого он отправляет сообщения
+$siteEmail = 'pkadaeva97@bk.ru';
+// Тема сообщения
+$emailTheme = 'Письмо с моего сайта';
+?>
+<html>
+<head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>Тестовая форма и её обработка</title>
+</head>
+<body>
+        <h3>Тестовая форма и её обработка</h3>
+        <form name="testForm" method="post" action="<?php echo($_SERVER['PHP_SELF']); ?>">
+        <table>
+                <tr>
+                        <td>Текстовый инпут</td>
+                        <td><input type="text" name="first" value="" /></td>
+                </tr>
+                <tr>
+                        <td>Раскрывающийся список</td>
+                        <td>
+                                <select name="second">
+                                        <option value="1">Первое значение</option>
+                                        <option value="2">Второе значение</option>
+                                        <option value="3">Третье значение</option>
+                                </select>
+                        </td>
+                </tr>
+                <tr>
+                        <td>Чекбоксы</td>
+                        <td>
+                                <input type="checkbox" name="third" value="On" /> - Первый чекбокс выбран<br />
+                                <input type="checkbox" name="fourth" value="On" /> - Второй чекбокс выбран<br />
+                                <input type="checkbox" name="fifth" value="On" /> - Третий чекбокс выбран
+                        </td>
+                </tr>
+                <tr>
+                        <td>Переключатели</td>
+                        <td>
+                                <input type="radio" name="sixth" value="1" /> - Первой<br />
+                                <input type="radio" name="sixth" value="2" /> - Второй<br />
+                                <input type="radio" name="sixth" value="3" /> - Третий
+                        </td>
+                </tr>
+                <tr>
+                        <td>Поле для текста</td>
+                        <td><textarea name="seventh"></textarea></td>
+                </tr>
+                <tr>
+                        <td>&nbsp;</td>
+                        <td><input type="submit" name="sended" value="Отправить форму!" /></td>
+                </tr>
+        </table>
+        <input type="hidden" name="eighth" value="Какое-нибудь значение скрытого поля" />
+</form>
+
+        </body>
+</html>
